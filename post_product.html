@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .product-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .product-thumbnail {
+      width: 48px;
+      height: 48px;
+      border-radius: 0.75rem;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .product-info-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .product-name-txt {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .product-category-txt {
+      font-size: 0.85rem;
+      color: #64748b;
+      text-transform: capitalize;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+<div class="max-w-7xl mx-auto p-8">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+
+        <div>
+            <h1 class="text-4xl font-bold text-slate-900">
+                Product Management
+            </h1>
+
+            <p class="text-slate-500 mt-1">
+                Create and manage your products
+            </p>
+        </div>
+
+        <a href="index.html" class="mt-4 md:mt-0">
+            <button
+                class="bg-blue-600 hover:bg-blue-700 transition text-white font-semibold px-6 py-3 rounded-xl shadow">
+                Go to POS Screen →
+            </button>
+        </a>
+
+    </header>
+
+    <!-- Main -->
+    <main class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+
+        <!-- Create Product -->
+        <section class="bg-white rounded-2xl shadow-lg p-6">
+
+            <div class="mb-6">
+                <h2 id="form-title"
+                    class="text-2xl font-bold">
+                    Create Product
+                </h2>
+
+                <p class="text-slate-500">
+                    Enter the product information below
+                </p>
+            </div>
+
+            <form id="product-form"
+                  onsubmit="handleFormSubmit(event)"
+                  class="space-y-5">
+
+                <input
+                    type="hidden"
+                    id="edit-product-id">
+
+                <div>
+
+                    <label
+                        class="block mb-2 font-medium">
+                        Product Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="product-name"
+                        placeholder="Enter product name"
+                        required
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                </div>
+
+                <div>
+
+                    <label
+                        class="block mb-2 font-medium">
+                        Category
+                    </label>
+
+                    <input
+                        type="text"
+                        id="product-category"
+                        placeholder="Soft Drink, Food..."
+                        required
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-5">
+
+                    <div>
+
+                        <label class="block mb-2 font-medium">
+                            Cost
+                        </label>
+
+                        <div class="flex">
+
+                            <span
+                                class="bg-slate-100 border border-r-0 border-slate-300 px-4 rounded-l-xl flex items-center">
+                                $
+                            </span>
+
+                            <input
+                                type="number"
+                                id="product-cost"
+                                step="0.01"
+                                min="0"
+                                placeholder="0.00"
+                                required
+                                class="w-full rounded-r-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <label class="block mb-2 font-medium">
+                            Price
+                        </label>
+
+                        <div class="flex">
+
+                            <span
+                                class="bg-slate-100 border border-r-0 border-slate-300 px-4 rounded-l-xl flex items-center">
+                                $
+                            </span>
+
+                            <input
+                                type="number"
+                                id="product-price"
+                                step="0.01"
+                                min="0"
+                                placeholder="0.00"
+                                required
+                                class="w-full rounded-r-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <label class="block mb-2 font-medium">
+                        Product Image URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="product-image"
+                        placeholder="https://example.com/image.jpg"
+                        required
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                </div>
+
+                <div class="flex gap-4 pt-3">
+
+                    <button
+                        type="button"
+                        onclick="resetForm()"
+                        class="flex-1 bg-slate-200 hover:bg-slate-300 rounded-xl py-3 font-semibold transition">
+
+                        Clear
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="btn-submit"
+                        class="flex-1 bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3 font-semibold transition">
+
+                        Add Product
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Product List -->
+        <section class="bg-white rounded-2xl shadow-lg p-6">
+
+            <div class="flex justify-between items-center mb-6">
+
+                <div>
+
+                    <h2 class="text-2xl font-bold">
+                        Product List
+                    </h2>
+
+                    <p class="text-slate-500">
+                        Manage all available products
+                    </p>
+
+                </div>
+
+                <span
+                    id="product-count"
+                    class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full font-semibold">
+
+                    0 Products
+
+                </span>
+
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border">
+
+                <table class="min-w-full">
+
+                    <thead class="bg-slate-100">
+
+                    <tr>
+
+                        <th class="px-4 py-3 text-left">ID</th>
+                        <th class="px-4 py-3 text-left">Product</th>
+                        <th class="px-4 py-3 text-left">Cost</th>
+                        <th class="px-4 py-3 text-left">Price</th>
+                        <th class="px-4 py-3 text-center">Action</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="product-table-body"
+                        class="divide-y divide-slate-200">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+  <script src="javaScript/post_product.js"></script>
+
+    
+  </script>
+</body>
+
+</html>
